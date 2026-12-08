@@ -898,18 +898,26 @@ section {
 .family-scroll-stage.is-open .scroll-group:nth-child(5) { transition-delay: 0.55s; }
 .family-scroll-stage.is-open .scroll-group:nth-child(7) { transition-delay: 0.7s; }
 
+.scroll-person-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 4.8vw, 27px);
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
 .scroll-role-label {
   font-size: 10px;
   letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-light);
   font-weight: 500;
   margin-bottom: 6px;
 }
 
 .scroll-names {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(19px, 4.2vw, 23px);
+  font-size: clamp(19px, 4.2vw, 22px);
   color: var(--text-main);
   line-height: 1.5;
   font-weight: 500;
@@ -1193,7 +1201,14 @@ section {
   font-size: clamp(46px, 7.5vw, 66px);
   color: var(--accent);
   font-weight: 400;
-  margin-top: 6px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+.closing h2 .amp {
+  display: inline-block;
+  padding: 0 14px;
+  font-size: 0.9em;
 }
 
 #musicToggle {
@@ -1441,7 +1456,8 @@ footer {
           <div class="scroll-parchment-inner">
 
             <div class="scroll-group">
-              <p class="scroll-role-label">Blessings From</p>
+              <div class="scroll-person-heading">Preeti</div>
+              <p class="scroll-role-label">Daughter of</p>
               <div class="scroll-names">
                 Mrs. Pavitra Pai &amp;<br>
                 Mr. Prasad Pai
@@ -1451,7 +1467,8 @@ footer {
             <div class="scroll-diamond">◆</div>
 
             <div class="scroll-group">
-              <p class="scroll-role-label">Blessings From</p>
+              <div class="scroll-person-heading">Aditya</div>
+              <p class="scroll-role-label">Son of</p>
               <div class="scroll-names">
                 Mrs. Apoorva Bhende &amp;<br>
                 Mr. Umesh Bhende
@@ -1598,7 +1615,7 @@ footer {
       “Your presence and blessings will make our special day even more meaningful.”
     </p>
     <p class="eyebrow">We look forward to celebrating with you</p>
-    <h2>Preeti &amp; Aditya</h2>
+    <h2>Preeti <span class="amp">&amp;</span> Aditya</h2>
   </section>
 
   <footer>
