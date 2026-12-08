@@ -681,7 +681,7 @@ section {
 }
 
 /* =========================================
-   ROTATING UNROLLING FAMILY SCROLL SECTION
+   PERFECTIONIST ROTATING UNROLLING SCROLL
    ========================================= */
 .parents-section {
   background: linear-gradient(180deg, rgba(255, 247, 245, 0.92), rgba(255, 251, 249, 0.96));
@@ -698,9 +698,11 @@ section {
 }
 
 .family-scroll-stage {
+  --scroll-ease: cubic-bezier(0.22, 1, 0.36, 1);
   width: min(440px, 94vw);
-  margin: 26px auto 6px;
-  perspective: 1100px;
+  margin: 26px auto 8px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -719,78 +721,99 @@ section {
   border-radius: 999px;
   background: linear-gradient(
     180deg,
-    #f6e0ae 0%,
-    #d5ad61 32%,
-    #9f7631 78%,
-    #cfa458 100%
+    #fff0c4 0%,
+    #e2be74 26%,
+    #b68c42 68%,
+    #dfba70 92%,
+    #9e7632 100%
   );
   box-shadow:
-    0 6px 14px rgba(84, 63, 62, 0.24),
-    inset 0 2px 3px rgba(255, 250, 235, 0.7);
-  z-index: 4;
+    0 8px 18px rgba(84, 63, 62, 0.24),
+    inset 0 2px 3px rgba(255, 253, 244, 0.85),
+    inset 0 -2px 4px rgba(92, 63, 20, 0.35);
+  z-index: 6;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  padding: 0 18px;
+  transition:
+    transform 1.15s var(--scroll-ease),
+    box-shadow 0.5s ease;
 }
 
 .scroll-roller::before,
 .scroll-roller::after {
   content: '';
+  position: absolute;
+  top: 50%;
   width: 16px;
   height: 26px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #fae6b8 0%, #c69f59 45%, #8b6324 100%);
-  box-shadow: 0 3px 8px rgba(84, 63, 62, 0.28);
-  flex-shrink: 0;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    #fff1c9 0%,
+    #d4ab5e 45%,
+    #886020 100%
+  );
+  box-shadow:
+    0 4px 10px rgba(84, 63, 62, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7);
 }
 
-.scroll-roller::before { margin-left: -6px; }
-.scroll-roller::after { margin-right: -6px; }
+.scroll-roller::before { left: -7px; }
+.scroll-roller::after { right: -7px; }
 
 .roller-cap-spin {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(84, 63, 62, 0.55);
-  margin: 0 6px;
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1.5px solid rgba(84, 63, 62, 0.45);
+  border-top-color: rgba(255, 252, 238, 0.9);
+  transform: rotate(0deg);
+  transition: transform 1.25s var(--scroll-ease);
 }
 
 .family-scroll-stage.is-open .roller-cap-spin {
   transform: rotate(720deg);
 }
 
+.family-scroll-stage.is-open .bottom-roller {
+  box-shadow:
+    0 14px 28px rgba(84, 63, 62, 0.28),
+    inset 0 2px 3px rgba(255, 253, 244, 0.85);
+}
+
 .scroll-rolled-core {
   position: relative;
   width: 90%;
-  margin: -4px auto;
-  height: 66px;
+  margin: -3px auto;
+  height: 70px;
+  border-radius: 2px;
   background: linear-gradient(
     180deg,
-    #e8d5bd 0%,
-    #fdf6eb 26%,
-    #f6ead8 52%,
-    #e5cfb4 86%,
-    #cbb08e 100%
+    #d9c2a3 0%,
+    #fff8ed 22%,
+    #f9edd9 50%,
+    #e6d0b3 82%,
+    #c6aa85 100%
   );
-  border-left: 1px solid rgba(198, 159, 89, 0.6);
-  border-right: 1px solid rgba(198, 159, 89, 0.6);
+  border-left: 1px solid rgba(198, 159, 89, 0.65);
+  border-right: 1px solid rgba(198, 159, 89, 0.65);
   box-shadow:
-    0 12px 26px rgba(84, 63, 62, 0.16),
-    inset 0 4px 10px rgba(84, 63, 62, 0.12),
-    inset 0 -5px 10px rgba(84, 63, 62, 0.16);
+    0 12px 24px rgba(84, 63, 62, 0.16),
+    inset 0 5px 10px rgba(84, 63, 62, 0.12),
+    inset 0 -6px 12px rgba(84, 63, 62, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  z-index: 3;
   overflow: hidden;
-  transform-origin: center center;
+  transform-origin: top center;
   transition:
-    height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease,
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    height 0.95s var(--scroll-ease),
+    opacity 0.6s ease,
+    transform 0.95s var(--scroll-ease);
+  z-index: 4;
 }
 
 .scroll-rolled-core::before {
@@ -799,9 +822,16 @@ section {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 140px;
+  width: 148px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(181, 108, 110, 0.12), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 159, 89, 0.16) 15%,
+    rgba(198, 159, 89, 0.22) 50%,
+    rgba(198, 159, 89, 0.16) 85%,
+    transparent 100%
+  );
   border-left: 1px solid rgba(198, 159, 89, 0.45);
   border-right: 1px solid rgba(198, 159, 89, 0.45);
   pointer-events: none;
@@ -815,54 +845,73 @@ section {
   gap: 8px;
   padding: 7px 18px;
   border-radius: 999px;
-  background: radial-gradient(circle at 30% 30%, #c97375 0%, #9c474a 100%);
-  color: #fff8f6;
-  border: 1px solid rgba(255, 232, 214, 0.65);
+  background: linear-gradient(135deg, #c87b7d 0%, #a55558 100%);
+  color: #fff9f7;
+  border: 1px solid rgba(255, 236, 214, 0.72);
   font-size: 10px;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(122, 38, 43, 0.32);
-  transition: transform 0.35s ease;
+  box-shadow: 0 5px 14px rgba(122, 38, 43, 0.28);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .family-scroll-stage:hover .scroll-seal-pill {
-  transform: scale(1.04);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 7px 18px rgba(122, 38, 43, 0.34);
 }
 
 .family-scroll-stage.is-open .scroll-rolled-core {
   height: 0;
   opacity: 0;
   margin: 0 auto;
-  transform: rotateX(-90deg);
+  transform: rotateX(-85deg);
   pointer-events: none;
 }
 
-.scroll-parchment-body {
+.scroll-unroll-track {
+  display: grid;
+  grid-template-rows: 0fr;
   width: 90%;
   margin: -3px auto;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform-origin: top center;
-  transform: perspective(900px) rotateX(-68deg) scaleY(0.85);
-  background: linear-gradient(180deg, #e7d5bc 0%, #fbf3e4 7%, #fdf7ec 50%, #fbf3e4 93%, #e7d5bc 100%);
-  border-left: 1.5px solid rgba(198, 159, 89, 0.55);
-  border-right: 1.5px solid rgba(198, 159, 89, 0.55);
-  box-shadow:
-    0 18px 40px rgba(84, 63, 62, 0.16),
-    inset 10px 0 18px rgba(198, 159, 89, 0.08),
-    inset -10px 0 18px rgba(198, 159, 89, 0.08);
-  transition:
-    max-height 1.25s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.75s ease 0.15s,
-    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2;
+  transition: grid-template-rows 1.15s var(--scroll-ease);
+  z-index: 3;
 }
 
-.family-scroll-stage.is-open .scroll-parchment-body {
-  max-height: 1100px;
+.family-scroll-stage.is-open .scroll-unroll-track {
+  grid-template-rows: 1fr;
+}
+
+.scroll-unroll-clip {
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.scroll-parchment-sheet {
+  transform-origin: top center;
+  transform: rotateX(-86deg);
+  opacity: 0.25;
+  background: linear-gradient(
+    180deg,
+    #e5d1b4 0%,
+    #fbf3e4 5%,
+    #fdf8ef 50%,
+    #fbf3e4 95%,
+    #e5d1b4 100%
+  );
+  border-left: 1.5px solid rgba(198, 159, 89, 0.58);
+  border-right: 1.5px solid rgba(198, 159, 89, 0.58);
+  box-shadow:
+    0 18px 38px rgba(84, 63, 62, 0.16),
+    inset 12px 0 18px -8px rgba(198, 159, 89, 0.18),
+    inset -12px 0 18px -8px rgba(198, 159, 89, 0.18);
+  transition:
+    transform 1.15s var(--scroll-ease),
+    opacity 0.65s ease;
+}
+
+.family-scroll-stage.is-open .scroll-parchment-sheet {
+  transform: rotateX(0deg);
   opacity: 1;
-  transform: perspective(900px) rotateX(0deg) scaleY(1);
 }
 
 .scroll-parchment-inner {
@@ -884,18 +933,18 @@ section {
 
 .scroll-group {
   opacity: 0;
-  transform: translateY(14px) rotateX(-18deg);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(12px);
+  transition: opacity 0.55s ease, transform 0.65s var(--scroll-ease);
 }
 
 .family-scroll-stage.is-open .scroll-group {
   opacity: 1;
-  transform: translateY(0) rotateX(0deg);
+  transform: translateY(0);
 }
 
-.family-scroll-stage.is-open .scroll-group:nth-child(1) { transition-delay: 0.25s; }
-.family-scroll-stage.is-open .scroll-group:nth-child(3) { transition-delay: 0.4s; }
-.family-scroll-stage.is-open .scroll-group:nth-child(5) { transition-delay: 0.55s; }
+.family-scroll-stage.is-open .scroll-group:nth-child(1) { transition-delay: 0.2s; }
+.family-scroll-stage.is-open .scroll-group:nth-child(3) { transition-delay: 0.36s; }
+.family-scroll-stage.is-open .scroll-group:nth-child(5) { transition-delay: 0.52s; }
 
 .scroll-person-heading {
   font-family: 'Playfair Display', serif;
@@ -1043,11 +1092,29 @@ section {
   margin: 0;
 }
 
+.event-map-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 2;
+}
+
 .event-haldi {
   background: linear-gradient(145deg, #fffdf2, #faefc3);
   border-color: #ebd688;
 }
-.event-haldi .event-icon, .event-haldi .time { color: #b88f0a; }
+.event-haldi .event-icon,
+.event-haldi .time,
+.event-haldi .event-map-btn { color: #b88f0a; }
+.event-haldi .event-map-btn:hover { background: #b88f0a; color: #fff; }
 
 .event-mehendi {
   background: linear-gradient(145deg, #f4fcf4, #dcf0dc);
@@ -1123,9 +1190,11 @@ section {
 }
 
 .event-reception .event-icon,
-.event-reception .time {
+.event-reception .time,
+.event-reception .event-map-btn {
   color: var(--accent);
 }
+.event-reception .event-map-btn:hover { background: var(--accent); color: #fff; }
 
 .wedding-corner-flourish {
   position: absolute;
@@ -1148,23 +1217,27 @@ section {
 
 .venues-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
   margin-top: 20px;
 }
 
 .venue-card {
-  padding: 24px 20px;
+  padding: 24px 18px;
   background: rgba(255, 252, 249, 0.82);
   border: 1px solid rgba(198, 159, 89, 0.42);
   border-radius: 10px;
   box-shadow: 0 10px 26px rgba(84, 63, 62, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .map-link {
   display: inline-block;
   margin-top: 18px;
-  padding: 12px 28px;
+  padding: 11px 24px;
   color: var(--text-main);
   border: 1px solid var(--text-main);
   border-radius: 6px;
@@ -1197,17 +1270,25 @@ section {
 
 .closing h2 {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(46px, 7.5vw, 66px);
+  font-size: clamp(48px, 7.8vw, 68px);
   color: var(--accent);
   font-weight: 400;
   margin-top: 8px;
   letter-spacing: 1px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
 }
 
 .closing h2 .amp {
   display: inline-block;
-  padding: 0 14px;
-  font-size: 0.9em;
+  padding: 0 18px;
+  font-size: 0.86em;
+  vertical-align: middle;
+}
+
+.closing h2 .name-aditya {
+  display: inline-block;
+  letter-spacing: 1.5px;
 }
 
 #musicToggle {
@@ -1276,7 +1357,7 @@ footer {
   transform: translateY(0);
 }
 
-@media(max-width: 720px) {
+@media(max-width: 760px) {
   .event-container,
   .venues-grid {
     grid-template-columns: 1fr;
@@ -1426,7 +1507,7 @@ footer {
   </div>
 
   <!-- =========================================
-       ROTATING UNROLLING FAMILY SCROLL SECTION
+       PERFECTIONIST ROTATING UNROLLING SCROLL
        ========================================= -->
   <div class="parents-section fade-in">
     <section style="padding: 0;">
@@ -1451,39 +1532,43 @@ footer {
           <span class="scroll-seal-pill">✦ Tap to Unroll Family Scroll ✦</span>
         </div>
 
-        <div class="scroll-parchment-body" id="scrollParchment">
-          <div class="scroll-parchment-inner">
+        <div class="scroll-unroll-track" id="scrollParchment">
+          <div class="scroll-unroll-clip">
+            <div class="scroll-parchment-sheet">
+              <div class="scroll-parchment-inner">
 
-            <div class="scroll-group">
-              <div class="scroll-person-heading">Preeti</div>
-              <p class="scroll-role-label">Daughter of</p>
-              <div class="scroll-names">
-                Mrs. Pavitra Pai &amp;<br>
-                Mr. Prasad Pai
+                <div class="scroll-group">
+                  <div class="scroll-person-heading">Preeti</div>
+                  <p class="scroll-role-label">Daughter of</p>
+                  <div class="scroll-names">
+                    Mrs. Pavitra Pai &amp;<br>
+                    Mr. Prasad Pai
+                  </div>
+                </div>
+
+                <div class="scroll-diamond">◆</div>
+
+                <div class="scroll-group">
+                  <div class="scroll-person-heading">Aditya</div>
+                  <p class="scroll-role-label">Son of</p>
+                  <div class="scroll-names">
+                    Mrs. Apoorva Bhende &amp;<br>
+                    Mr. Umesh Bhende
+                  </div>
+                </div>
+
+                <div class="scroll-diamond">◆</div>
+
+                <div class="scroll-group">
+                  <p class="scroll-role-label">Love From</p>
+                  <div class="scroll-names">
+                    The Pai &amp; Bhende Families
+                  </div>
+                </div>
+
+                <p class="scroll-close-hint">Tap to Roll Up</p>
               </div>
             </div>
-
-            <div class="scroll-diamond">◆</div>
-
-            <div class="scroll-group">
-              <div class="scroll-person-heading">Aditya</div>
-              <p class="scroll-role-label">Son of</p>
-              <div class="scroll-names">
-                Mrs. Apoorva Bhende &amp;<br>
-                Mr. Umesh Bhende
-              </div>
-            </div>
-
-            <div class="scroll-diamond">◆</div>
-
-            <div class="scroll-group">
-              <p class="scroll-role-label">Love From</p>
-              <div class="scroll-names">
-                The Pai &amp; Bhende Families
-              </div>
-            </div>
-
-            <p class="scroll-close-hint">Tap to Roll Up</p>
           </div>
         </div>
 
@@ -1520,14 +1605,17 @@ footer {
         <p class="eyebrow">2 January 2027</p>
         <p class="time">10:00 AM</p>
         <p class="event-desc">A sunlit morning of turmeric traditions, laughter, and blessings to begin our journey.</p>
+        <a class="event-map-btn" href="https://share.google/mBnWMlqSMsGhyNk53" target="_blank" rel="noopener">
+          Haldi Location
+        </a>
       </div>
 
       <div class="event-card event-mehendi">
         <span class="event-icon">❀</span>
         <h3 class="serif">Mehendi</h3>
-        <p class="eyebrow">2 January 2027 · At Home</p>
+        <p class="eyebrow">2 January 2027 · Pai's Residence</p>
         <p class="time">7:00 PM</p>
-        <p class="event-desc">An intimate evening at home filled with intricate henna artistry, melodies, and warm celebration.</p>
+        <p class="event-desc">An intimate evening at Pai's Residence filled with intricate henna artistry, melodies, and warm celebration.</p>
       </div>
 
       <div class="event-card event-sangeet">
@@ -1564,7 +1652,10 @@ footer {
         <h3 class="serif">Reception</h3>
         <p class="eyebrow">17 January 2027</p>
         <p class="time">From 12:00 PM onwards</p>
-        <p class="event-desc">Dwarakanath Bhavan, KR Road, Basavanagudi, Bangalore</p>
+        <p class="event-desc">Dwarkanath Bhavan, KR Road, Basavanagudi, Bangalore</p>
+        <a class="event-map-btn" href="https://share.google/mpSMD4nBZgdoUk5pR" target="_blank" rel="noopener">
+          Reception Location
+        </a>
       </div>
     </div>
   </section>
@@ -1575,25 +1666,43 @@ footer {
 
     <div class="venues-grid">
       <div class="venue-card">
-        <p class="eyebrow" style="margin-bottom: 6px;">Wedding · 4 January 2027</p>
-        <h3 class="serif" style="font-size: 24px; color: var(--accent); margin: 4px 0;">Vidyadhiraj Bhavan</h3>
-        <p style="color: var(--text-light); font-size: 13px;">
-          Opposite APMC, Amargol<br>
-          Hubli
-        </p>
+        <div>
+          <p class="eyebrow" style="margin-bottom: 6px;">Haldi · 2 January 2027</p>
+          <h3 class="serif" style="font-size: 23px; color: var(--accent); margin: 4px 0;">Haldi Venue</h3>
+          <p style="color: var(--text-light); font-size: 13px;">
+            10:00 AM<br>
+            Hubli
+          </p>
+        </div>
+        <a class="map-link" href="https://share.google/mBnWMlqSMsGhyNk53" target="_blank" rel="noopener">
+          View Directions
+        </a>
+      </div>
+
+      <div class="venue-card">
+        <div>
+          <p class="eyebrow" style="margin-bottom: 6px;">Wedding · 4 January 2027</p>
+          <h3 class="serif" style="font-size: 23px; color: var(--accent); margin: 4px 0;">Vidyadhiraj Bhavan</h3>
+          <p style="color: var(--text-light); font-size: 13px;">
+            Opposite APMC, Amargol<br>
+            Hubli
+          </p>
+        </div>
         <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Vidyadhiraj+Bhavan+Opposite+APMC+Amargol+Hubli" target="_blank" rel="noopener">
           View Directions
         </a>
       </div>
 
       <div class="venue-card">
-        <p class="eyebrow" style="margin-bottom: 6px;">Reception · 17 January 2027</p>
-        <h3 class="serif" style="font-size: 24px; color: var(--accent); margin: 4px 0;">Dwarakanath Bhavan</h3>
-        <p style="color: var(--text-light); font-size: 13px;">
-          KR Road, Basavanagudi<br>
-          Bangalore
-        </p>
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Dwarakanath+Bhavan+KR+Road+Basavanagudi+Bangalore" target="_blank" rel="noopener">
+        <div>
+          <p class="eyebrow" style="margin-bottom: 6px;">Reception · 17 January 2027</p>
+          <h3 class="serif" style="font-size: 23px; color: var(--accent); margin: 4px 0;">Dwarkanath Bhavan</h3>
+          <p style="color: var(--text-light); font-size: 13px;">
+            KR Road, Basavanagudi<br>
+            Bangalore
+          </p>
+        </div>
+        <a class="map-link" href="https://share.google/mpSMD4nBZgdoUk5pR" target="_blank" rel="noopener">
           View Directions
         </a>
       </div>
@@ -1605,7 +1714,7 @@ footer {
       “Your presence and blessings will make our special day even more meaningful.”
     </p>
     <p class="eyebrow">We look forward to celebrating with you</p>
-    <h2>Preeti <span class="amp">&amp;</span> Aditya</h2>
+    <h2>Preeti <span class="amp">&amp;</span> <span class="name-aditya">Aditya</span></h2>
   </section>
 
   <footer>
