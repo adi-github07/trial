@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preeti & Aditya | Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #fae3df;
+  --surface: #fff7f5;
+  --text-main: #543f3e;
+  --text-light: #947d7c;
+  --accent: #b56c6e;
+  --gold: #c69f59;
+  --border: rgba(181, 108, 110, 0.25);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(rgba(181, 108, 110, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(198, 159, 89, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--text-main);
+  overflow-x: hidden;
+  overflow-y: auto;
+  line-height: 1.7;
+  position: relative;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+h1, h2, h3, .serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px auto;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+section {
+  padding: 46px 20px;
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-title {
+  font-size: clamp(30px, 5.2vw, 40px);
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+/* =========================================
+   3D FLIPPING ITINERARY CARDS
+   ========================================= */
+.event-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+  align-items: stretch;
+}
+
+/* Outer perspective wrapper */
+.flip-card {
+  background-color: transparent;
+  perspective: 1200px;
+  min-height: 290px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-card.event-wedding-wrap {
+  grid-column: 1 / -1;
+  min-height: 270px;
+}
+
+/* Inner rotating container */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  text-align: center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Shared Front & Back Card Styling */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(84, 63, 62, 0.08);
+  border: 1px solid transparent;
+  transition: box-shadow 0.35s ease;
+}
+
+.flip-card:hover .flip-card-front,
+.flip-card:hover .flip-card-back {
+  box-shadow: 0 16px 34px rgba(84, 63, 62, 0.14);
+}
+
+.flip-card-front::before,
+.flip-card-back::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+/* Back face rotated by default */
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.event-icon {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  margin-bottom: 6px;
+  display: block;
+  line-height: 1;
+}
+
+.flip-card h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+/* Quote styling on Front */
+.event-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-main);
+  max-width: 92%;
+  margin: 4px auto 14px;
+}
+
+.flip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: auto;
+}
+
+/* Date & Time styling on Back */
+.event-date-tag {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.event-time-tag {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  margin: 4px 0 10px;
+}
+
+.event-desc {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.event-location {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   EVENT COLOR THEMES
+   ========================================= */
+
+/* Haldi */
+.event-haldi .flip-card-front,
+.event-haldi .flip-card-back {
+  background: linear-gradient(145deg, #fffdf2, #faefc3);
+  border-color: #ebd688;
+}
+.event-haldi .event-icon,
+.event-haldi .event-date-tag,
+.event-haldi .event-time-tag,
+.event-haldi .flip-hint {
+  color: #b88f0a;
+}
+
+/* Mehendi */
+.event-mehendi .flip-card-front,
+.event-mehendi .flip-card-back {
+  background: linear-gradient(145deg, #f4fcf4, #dcf0dc);
+  border-color: #b0d9b0;
+}
+.event-mehendi .event-icon,
+.event-mehendi .event-date-tag,
+.event-mehendi .event-time-tag,
+.event-mehendi .flip-hint {
+  color: #4f854f;
+}
+
+/* Sangeet */
+.event-sangeet .flip-card-front,
+.event-sangeet .flip-card-back {
+  background: linear-gradient(145deg, #f9f4fd, #e6daef);
+  border-color: #c9b9db;
+}
+.event-sangeet .event-icon,
+.event-sangeet .event-date-tag,
+.event-sangeet .event-time-tag,
+.event-sangeet .flip-hint {
+  color: #795d9c;
+}
+
+/* Grand Marriage Card */
+.event-wedding .flip-card-front,
+.event-wedding .flip-card-back {
+  padding: 32px 26px;
+  background: linear-gradient(135deg, #fff9f7 0%, #fce8e4 48%, #f8ebd8 100%);
+  border: 1.5px solid rgba(198, 159, 89, 0.75);
+  box-shadow:
+    0 14px 36px rgba(181, 108, 110, 0.14),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.65),
+    inset 0 0 0 6px rgba(198, 159, 89, 0.45);
+}
+
+.event-wedding .flip-card-front::before,
+.event-wedding .flip-card-back::before {
+  inset: 11px;
+  border: 1px dashed rgba(181, 108, 110, 0.35);
+}
+
+.event-wedding .event-icon {
+  font-size: 38px;
+  color: var(--accent);
+}
+
+.event-wedding h3 {
+  font-size: 29px;
+  color: var(--text-main);
+}
+
+.event-wedding .event-quote {
+  font-size: 16px;
+  max-width: 560px;
+}
+
+.wedding-muhurtham-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding: 6px 20px;
+  background: linear-gradient(135deg, #fffdf9 0%, #f9ece4 100%);
+  border: 1px solid rgba(198, 159, 89, 0.68);
+  border-radius: 999px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.event-wedding .flip-hint {
+  color: var(--accent);
+  border-color: rgba(198, 159, 89, 0.5);
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .event-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .flip-card {
+    min-height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="eventsSection">
+  <p class="eyebrow">Wedding Celebrations</p>
+  <h2 class="section-title">Itinerary of Events</h2>
+  <div class="ornament-divider">&#10022;</div>
+  <p style="font-size: 12px; color: var(--text-light); letter-spacing: 1px;">
+    Tap any card to reveal the date &amp; time
+  </p>
+
+  <div class="event-container">
+
+    <!-- 1. HALDI CARD -->
+    <div class="flip-card event-haldi" role="button" tabindex="0" aria-label="Haldi Ceremony card. Tap to flip for date and time.">
+      <div class="flip-card-inner">
+        <!-- Front: Quote -->
+        <div class="flip-card-front">
+          <span class="event-icon">Haldi</span>
+          <h3>Haldi Ceremony</h3>
+          <p class="event-quote">
+            “Drenched in golden turmeric, sunshine, and laughter—may this sacred hue bless our new beginning with warmth and radiance.”
+          </p>
+          <span class="flip-hint">&#8635; Tap for Date &amp; Time</span>
+        </div>
+        <!-- Back: Date & Time -->
+        <div class="flip-card-back">
+          <span class="event-icon">Haldi</span>
+          <h3>Haldi Ceremony</h3>
+          <div class="event-date-tag">Friday, 12th February 2027</div>
+          <div class="event-time-tag">10:30 AM Onwards</div>
+          <p class="event-desc">An intimate morning of marigold petals, joyful splashes, and family blessings.</p>
+          <p class="event-location">Venue: Poolside Lawn, Hubli</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MEHENDI CARD -->
+    <div class="flip-card event-mehendi" role="button" tabindex="0" aria-label="Mehendi Ceremony card. Tap to flip for date and time.">
+      <div class="flip-card-inner">
+        <!-- Front: Quote -->
+        <div class="flip-card-front">
+          <span class="event-icon">Mehendi</span>
+          <h3>Mehendi</h3>
+          <p class="event-quote">
+            “As the henna deepens in color, so does the bond of love written softly upon our hands and forever in our hearts.”
+          </p>
+          <span class="flip-hint">&#8635; Tap for Date &amp; Time</span>
+        </div>
+        <!-- Back: Date & Time -->
+        <div class="flip-card-back">
+          <span class="event-icon">Mehendi</span>
+          <h3>Mehendi</h3>
+          <div class="event-date-tag">Friday, 12th February 2027</div>
+          <div class="event-time-tag">4:00 PM Onwards</div>
+          <p class="event-desc">Intricate henna artistry, folk melodies, and vibrant hues celebrating togetherness.</p>
+          <p class="event-location">Venue: Courtyard Pavilion, Hubli</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SANGEET CARD -->
+    <div class="flip-card event-sangeet" role="button" tabindex="0" aria-label="Sangeet Night card. Tap to flip for date and time.">
+      <div class="flip-card-inner">
+        <!-- Front: Quote -->
+        <div class="flip-card-front">
+          <span class="event-icon">Sangeet</span>
+          <h3>Sangeet Night</h3>
+          <p class="event-quote">
+            “Two families, one rhythm—let music fill the air and every step celebrate a lifetime of joy together.”
+          </p>
+          <span class="flip-hint">&#8635; Tap for Date &amp; Time</span>
+        </div>
+        <!-- Back: Date & Time -->
+        <div class="flip-card-back">
+          <span class="event-icon">Sangeet</span>
+          <h3>Sangeet Night</h3>
+          <div class="event-date-tag">Friday, 12th February 2027</div>
+          <div class="event-time-tag">7:30 PM Onwards</div>
+          <p class="event-desc">An unforgettable evening of dance performances, music, and festive cheer.</p>
+          <p class="event-location">Venue: Grand Ballroom, Hubli</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. MARRIAGE (WEDDING) CARD -->
+    <div class="flip-card event-wedding event-wedding-wrap" role="button" tabindex="0" aria-label="Marriage Ceremony card. Tap to flip for date and time.">
+      <div class="flip-card-inner">
+        <!-- Front: Quote -->
+        <div class="flip-card-front">
+          <span class="event-icon">Shubh Vivah</span>
+          <h3>The Marriage Ceremony</h3>
+          <p class="event-quote">
+            “Seven sacred steps around the holy fire, two souls united in grace—bound by love, trust, and eternity.”
+          </p>
+          <span class="flip-hint">&#8635; Tap for Date &amp; Muhurtham</span>
+        </div>
+        <!-- Back: Date & Time -->
+        <div class="flip-card-back">
+          <span class="event-icon">Shubh Vivah</span>
+          <h3>The Marriage Ceremony</h3>
+          <div class="event-date-tag">Saturday, 13th February 2027</div>
+          <div class="wedding-muhurtham-badge">Shubh Muhurtham: 11:15 AM</div>
+          <p class="event-desc">We joyfully invite your gracious presence as Preeti &amp; Aditya tie the sacred knot.</p>
+          <p class="event-location">Venue: Royal Heritage Convention Hall, Hubli</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.flip-card').forEach(card => {
+  const toggleFlip = () => {
+    card.classList.toggle('is-flipped');
+  };
+
+  card.addEventListener('click', toggleFlip);
+
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleFlip();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
