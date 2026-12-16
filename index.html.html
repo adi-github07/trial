@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Preeti &amp; Aditya | Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Cormorant+Garamond:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #fae3df;
+  --surface: #fff7f5;
+  --text-main: #543f3e;
+  --text-light: #947d7c;
+  --accent: #b56c6e;
+  --gold: #c69f59;
+  --border: rgba(181, 108, 110, 0.25);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color);
+  /* Subtle cotton-linen paper weave texture */
+  background-image:
+    radial-gradient(rgba(181, 108, 110, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(198, 159, 89, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--text-main);
+  overflow: hidden;
+  line-height: 1.7;
+  position: relative;
+}
+
+body.unlocked {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+h1, h2, h3, .serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px auto;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* =========================================
+   TEXTURED 3D IVORY ENVELOPE WELCOME SCREEN
+   ========================================= */
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #fffaf6 0%, #edd4cd 100%);
+  cursor: pointer;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 20px;
+}
+
+#welcomeScreen.closed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Lotus Crest Badge Above Envelope */
+.envelope-crest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  margin-bottom: 22px;
+  background: rgba(255, 252, 247, 0.9);
+  border: 1px solid rgba(198, 159, 89, 0.55);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(84, 63, 62, 0.08);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.envelope-crest-badge svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--gold);
+}
+
+#welcomeScreen.opening .envelope-crest-badge {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* Envelope 3D Wrapper */
+.envelope-stage {
+  perspective: 1200px;
+  width: min(440px, 92vw);
+  position: relative;
+}
+
+.ivory-envelope {
+  position: relative;
+  width: 100%;
+  height: 285px;
+  /* Textured cotton-ivory paper gradient */
+  background: linear-gradient(145deg, #fcf9f2 0%, #f5ede0 55%, #ece0cd 100%);
+  border-radius: 10px;
+  box-shadow:
+    0 24px 55px rgba(84, 63, 62, 0.22),
+    0 4px 12px rgba(84, 63, 62, 0.1),
+    inset 0 0 35px rgba(212, 192, 165, 0.35);
+  border: 1px solid #dfd3c0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#welcomeScreen:hover .ivory-envelope {
+  transform: translateY(-3px);
+}
+
+#welcomeScreen.opening .ivory-envelope {
+  transform: translateY(45px) scale(0.98);
+}
+
+/* Inner Cream Invitation Card Sliding Out */
+.inner-card {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 14px;
+  height: 245px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fdf6ee 100%);
+  border: 1px solid rgba(198, 159, 89, 0.6);
+  border-radius: 8px;
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(84, 63, 62, 0.14);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, box-shadow 1s ease;
+}
+
+.inner-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(198, 159, 89, 0.35);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+#welcomeScreen.opening .inner-card {
+  transform: translateY(-165px) scale(1.04);
+  box-shadow: 0 22px 45px rgba(84, 63, 62, 0.24);
+  z-index: 6;
+}
+
+.inner-card .script-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px, 8vw, 48px);
+  color: var(--accent);
+  line-height: 1.15;
+  margin: 6px 0;
+}
+
+.inner-card .card-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+/* Envelope Front Pocket (Left, Right, Bottom Paper Folds) */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Left & Right folded side flaps */
+.envelope-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f8f2e7 0%, #ede2d0 100%);
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+  box-shadow: inset -2px 0 6px rgba(84, 63, 62, 0.08);
+}
+
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, #f8f2e7 0%, #ede2d0 100%);
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+  box-shadow: inset 2px 0 6px rgba(84, 63, 62, 0.08);
+}
+
+/* Bottom folded pocket with double gold foil border */
+.envelope-bottom-fold {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(180deg, #faf5eb 0%, #efe5d3 100%);
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  filter: drop-shadow(0 -3px 6px rgba(84, 63, 62, 0.1));
+}
+
+/* Antique Gold Foil Trim & Botanical Corner Flourishes on Envelope */
+.envelope-gold-frame {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(198, 159, 89, 0.55);
+  border-radius: 6px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope-gold-frame::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(198, 159, 89, 0.3);
+  border-radius: 4px;
+}
+
+.envelope-botanical-bl,
+.envelope-botanical-br {
+  position: absolute;
+  bottom: 8px;
+  width: 68px;
+  height: 68px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.envelope-botanical-bl { left: 8px; }
+.envelope-botanical-br { right: 8px; transform: scaleX(-1); }
+
+/* Top Triangular 3D Folding Flap */
+.envelope-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 168px;
+  background: linear-gradient(180deg, #eee4d4 0%, #e2d3bc 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s linear 0.35s;
+  z-index: 7;
+  filter: drop-shadow(0 6px 10px rgba(84, 63, 62, 0.16));
+}
+
+#welcomeScreen.opening .envelope-top-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Crimson P&A Wax Seal */
+.wax-seal-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #d46a6e 0%, #a93e44 58%, #7a262b 100%);
+  box-shadow:
+    0 6px 16px rgba(122, 38, 43, 0.45),
+    inset 0 2px 4px rgba(255, 225, 225, 0.45),
+    inset 0 -3px 6px rgba(68, 16, 20, 0.5);
+  border: 2px solid rgba(235, 185, 185, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 8;
+  transition: transform 0.5s ease, opacity 0.45s ease;
+}
+
+.wax-seal-btn::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(252, 226, 226, 0.45);
+}
+
+.wax-seal-btn span {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff3f3;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(68, 16, 20, 0.6);
+}
+
+#welcomeScreen:hover .wax-seal-btn {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+#welcomeScreen.opening .wax-seal-btn {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+  pointer-events: none;
+}
+
+.envelope-tap-hint {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  opacity: 0.78;
+  animation: pulseHint 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.45; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* =========================================
+   FLOATING ROSE PETALS & GOLD SHIMMER DUST
+   ========================================= */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  background: linear-gradient(135deg, #f3b5b7, #dfa0a3);
+  border-radius: 150% 0 150% 0;
+  opacity: 0.55;
+  animation: fallPetal linear infinite;
+}
+
+.gold-dust {
+  position: absolute;
+  background: radial-gradient(circle, #ffe7a3 0%, rgba(198, 159, 89, 0) 70%);
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: floatDust ease-in-out infinite alternate;
+}
+
+@keyframes fallPetal {
+  0% { transform: translateY(-8vh) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.6; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes floatDust {
+  0% { transform: translate(0, 0) scale(0.8); opacity: 0.25; }
+  100% { transform: translate(18px, -25px) scale(1.3); opacity: 0.85; }
+}
+
+/* =========================================
+   MAIN LAYOUT & JHAROKHA HERO ARCH
+   ========================================= */
+#invitation {
+  opacity: 0;
+  transform: translateY(16px);
+  visibility: hidden;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 10;
+}
+
+#invitation.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+section {
+  padding: 46px 20px;
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 20px 34px;
+}
+
+/* Ornate Jharokha Arch Card Container */
+.hero-arch-frame {
+  position: relative;
+  width: min(600px, 95vw);
+  padding: 44px 26px 34px;
+  background: linear-gradient(180deg, rgba(255, 250, 248, 0.92) 0%, rgba(255, 245, 242, 0.78) 100%);
+  border: 1px solid rgba(198, 159, 89, 0.48);
+  border-radius: 260px 260px 18px 18px;
+  box-shadow:
+    0 22px 55px rgba(181, 108, 110, 0.12),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 7px rgba(198, 159, 89, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mandala-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  height: 390px;
+  transform: translate(-50%, -50%);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-garland-tl,
+.hero-garland-br {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.hero-garland-tl { top: 24px; left: 22px; }
+.hero-garland-br { bottom: 10px; right: 12px; transform: rotate(180deg); }
+
+.hero-inner-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7.5vw, 58px);
+  letter-spacing: 1.5px;
+  margin: 10px 0 4px;
+  line-height: 1.25;
+}
+
+.hero h1 span {
+  font-family: 'Great Vibes', cursive;
+  color: var(--accent);
+  font-size: 1.18em;
+  padding: 0 12px;
+  font-weight: 400;
+}
+
+/* =========================================
+   INTERACTIVE SCRATCH-OFF DATE REVEAL CARD
+   ========================================= */
+.scratch-wrapper {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.scratch-card-box {
+  position: relative;
+  width: min(340px, 88vw);
+  height: 82px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffdf9 0%, #f9ece5 100%);
+  border: 1.5px solid rgba(198, 159, 89, 0.7);
+  box-shadow:
+    0 10px 25px rgba(181, 108, 110, 0.14),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.revealed-date-content {
+  text-align: center;
+  padding: 6px 12px;
+  z-index: 1;
+}
+
+.revealed-date-content .date-main {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 4.5vw, 23px);
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.revealed-date-content .muhurtham-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.65s ease;
+}
+
+#scratchCanvas:active {
+  cursor: grabbing;
+}
+
+#scratchCanvas.cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-controls {
+  margin-top: 10px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tap-reveal-link {
+  background: none;
+  border: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 6px 12px;
+  transition: color 0.3s ease;
+}
+
+.tap-reveal-link:hover {
+  color: var(--accent);
+}
+
+.calendar-pill-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  background: linear-gradient(135deg, #c87b7d 0%, #b56c6e 100%);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(181, 108, 110, 0.28);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.calendar-pill-btn.visible {
+  display: inline-flex;
+  animation: fadePop 0.5s ease forwards;
+}
+
+.calendar-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(181, 108, 110, 0.35);
+}
+
+@keyframes fadePop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================
+   COUPLE'S WARM WELCOME NOTE BANNER
+   ========================================= */
+.welcome-note-section {
+  padding: 28px 20px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.welcome-note-card {
+  padding: 22px 24px;
+  background: rgba(255, 249, 247, 0.76);
+  border-top: 1px solid rgba(198, 159, 89, 0.42);
+  border-bottom: 1px solid rgba(198, 159, 89, 0.42);
+}
+
+.welcome-note-card p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(15px, 2.8vw, 17px);
+  color: var(--text-main);
+  line-height: 1.75;
+}
+
+/* =========================================
+   PARENTS & BLESSINGS SECTION
+   ========================================= */
+.parents-section {
+  background: linear-gradient(180deg, rgba(255, 247, 245, 0.92), rgba(255, 251, 249, 0.96));
+  padding: 42px 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.section-title {
+  font-size: clamp(30px, 5.2vw, 40px);
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.parents-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.parent-block {
+  min-width: 220px;
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(198, 159, 89, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(181, 108, 110, 0.06);
+}
+
+.parent-block h3 {
+  font-size: 26px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.parent-block p {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.85;
+}
+
+.parent-name-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.parent-name-rotator {
+  position: relative;
+  min-height: 34px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 16px;
+  color: var(--text-main);
+}
+.parent-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 1.1s ease, transform 1.1s ease;
+  white-space: nowrap;
+}
+.parent-name.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.parents-center-crest {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+
+/* Rolled family blessing parchment */
+.blessing-scroll-wrap {
+  max-width: 650px;
+  margin: 22px auto 0;
+  position: relative;
+  filter: drop-shadow(0 14px 22px rgba(49,35,24,.18));
+}
+.blessing-scroll-toggle {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  font: inherit;
+}
+.scroll-roller {
+  min-height: 46px;
+  width: 100%;
+  border-radius: 24px;
+  background: linear-gradient(180deg,#fff0c6 0%,#c49a4d 28%,#f4d88f 55%,#9b7133 100%);
+  box-shadow: 0 4px 8px rgba(65,43,15,.28), inset 0 2px 3px rgba(255,255,255,.65);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.scroll-roller-label {
+  color: #654b25;
+  font-family: 'Playfair Display',serif;
+  font-size: 18px;
+  letter-spacing: .6px;
+}
+.scroll-tap-hint {
+  color: #6e552e;
+  font-family: 'Playfair Display',serif;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.scroll-tap-hint span { color: #fff4d6; margin-left: 4px; }
+.blessing-scroll-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: scaleY(.04);
+  transform-origin: top center;
+  transition: max-height 1.35s cubic-bezier(.2,.75,.25,1),
+              opacity .55s ease,
+              transform 1.1s cubic-bezier(.2,.75,.25,1);
+}
+.blessing-scroll-content.is-open {
+  max-height: 900px;
+  opacity: 1;
+  transform: scaleY(1);
+}
+.blessing-scroll-paper {
+  text-align: center;
+  padding: 35px 22px 30px;
+  background: linear-gradient(110deg,#e8d8b5,#fff7e2 18%,#f4e8ca 82%,#dfc99b);
+  border-left: 10px solid #c5a66a;
+  border-right: 10px solid #c5a66a;
+  color: #70552d;
+  box-shadow: inset 0 0 0 1px rgba(130,97,43,.22);
+}
+.blessing-scroll-paper .eyebrow {
+  color: #927849;
+  letter-spacing: 4px;
+  margin: 4px 0 9px;
+}
+.blessing-family {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: clamp(21px,4vw,27px);
+  line-height: 1.45;
+}
+.scroll-diamond { color: #b58b43; font-size: 11px; margin: 17px 0; }
+.blessing-couple { font-size: 28px; margin: 5px 0 10px; }
+.scroll-roller-bottom { margin-top: -1px; }
+.blessing-scroll-toggle:focus-visible {
+  outline: 2px solid #a77c36;
+  outline-offset: 4px;
+}
+.event-action { border:1px solid currentColor; background:rgba(255,255,255,.58); border-radius:999px; padding:8px 13px; margin-top:14px; color:inherit; font-family:inherit; font-size:12px; cursor:pointer; transition:transform .2s ease,background .2s ease; }
+.event-action:hover,.event-action:focus-visible { transform:translateY(-2px); background:rgba(255,255,255,.9); }
+.event-action:focus-visible { outline:2px solid #a77c36; outline-offset:4px; }
+.event-interaction-note { min-height:18px; margin-top:9px!important; font-size:12px!important; font-style:italic; opacity:.9; }
+.haldi-sparkles { display:none; font-size:20px; letter-spacing:5px; margin-top:7px; animation:haldiPop .55s ease both; }
+.event-haldi.is-celebrating .haldi-sparkles { display:block; }
+@keyframes haldiPop { from {opacity:0;transform:scale(.6) translateY(6px)} to {opacity:1;transform:scale(1) translateY(0)} }
+
+/* =========================================
+   COUNTDOWN TIMER
+   ========================================= */
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.time-box {
+  width: 88px;
+  padding: 16px 0;
+  background: var(--surface);
+  border: 1px solid rgba(198, 159, 89, 0.42);
+  border-radius: 8px;
+  box-shadow:
+    0 8px 20px rgba(181, 108, 110, 0.08),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.75);
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.time-box span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-light);
+  margin-top: 7px;
+  display: block;
+}
+
+/* =========================================
+   ITINERARY CARDS (3 EQUAL + 1 GRAND WEDDING)
+   ========================================= */
+.event-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+  align-items: stretch;
+}
+
+.event-card {
+  padding: 26px 18px;
+  border-radius: 10px;
+  transition: all 0.35s ease;
+  position: relative;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(84, 63, 62, 0.06);
+  height: 100%;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(84, 63, 62, 0.11);
+}
+
+.event-icon {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  margin-bottom: 6px;
+  display: block;
+  line-height: 1;
+}
+
+.event-card h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.event-card .time {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin: 5px 0;
+  font-size: 15px;
+}
+
+.event-card p.event-desc {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.event-haldi {
+  background: linear-gradient(145deg, #fffdf2, #faefc3);
+  border-color: #ebd688;
+}
+.event-haldi .event-icon, .event-haldi .time { color: #b88f0a; }
+
+.event-mehendi {
+  background: linear-gradient(145deg, #f4fcf4, #dcf0dc);
+  border-color: #b0d9b0;
+}
+.event-mehendi .event-icon, .event-mehendi .time { color: #5f965f; }
+
+.event-engagement {
+  background: linear-gradient(145deg, #f9f4fd, #e6daef);
+  border-color: #c9b9db;
+}
+.event-engagement .event-icon, .event-engagement .time { color: #795d9c; }
+
+/* Grand Full-Width Wedding Card */
+.event-wedding {
+  grid-column: 1 / -1;
+  padding: 34px 26px;
+  background: linear-gradient(135deg, #fff9f7 0%, #fce8e4 48%, #f8ebd8 100%);
+  border: 1.5px solid rgba(198, 159, 89, 0.75);
+  box-shadow:
+    0 14px 36px rgba(181, 108, 110, 0.14),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.65),
+    inset 0 0 0 6px rgba(198, 159, 89, 0.45);
+  overflow: hidden;
+}
+
+.event-wedding::before {
+  inset: 11px;
+  border: 1px dashed rgba(181, 108, 110, 0.35);
+}
+
+.event-wedding .event-icon {
+  font-size: 38px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.event-wedding h3 {
+  font-size: 29px;
+  color: var(--text-main);
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+.wedding-muhurtham-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 12px;
+  padding: 6px 20px;
+  background: linear-gradient(135deg, #fffdf9 0%, #f9ece4 100%);
+  border: 1px solid rgba(198, 159, 89, 0.68);
+  border-radius: 999px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(181, 108, 110, 0.08);
+}
+
+.event-wedding p.event-desc {
+  max-width: 540px;
+  font-size: 13px;
+  color: var(--text-main);
+  opacity: 0.88;
+}
+
+.wedding-corner-flourish {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  opacity: 0.58;
+}
+
+.wedding-corner-flourish.tl {
+  top: 10px;
+  left: 10px;
+}
+
+.wedding-corner-flourish.br {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+/* Reception card */
+.event-reception {
+  grid-column: 1 / -1;
+  padding: 30px 24px;
+  background: linear-gradient(135deg, #f8f4fc 0%, #f0e8f5 55%, #fff8f2 100%);
+  border: 1.5px solid rgba(151, 119, 168, 0.5);
+  box-shadow: 0 14px 34px rgba(112, 82, 130, 0.10);
+}
+.event-reception .event-icon,
+.event-reception h3 { color: #80618f; }
+.event-reception h3 {
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+.event-reception .wedding-muhurtham-badge {
+  color: #80618f;
+  border-color: rgba(151, 119, 168, 0.5);
+}
+.reception-venue-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* =========================================
+   VENUE & CLOSING
+   ========================================= */
+.venue-section {
+  border-top: 1px solid var(--border);
+  padding: 44px 20px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 32px;
+  color: var(--text-main);
+  border: 1px solid var(--text-main);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: 0.35s ease;
+}
+
+.map-link:hover {
+  background: var(--text-main);
+  color: #fff;
+}
+
+.closing {
+  padding: 50px 20px 42px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.closing h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(46px, 7.5vw, 66px);
+  color: var(--accent);
+  font-weight: 400;
+  margin-top: 6px;
+}
+
+/* =========================================
+   FLOATING CONTROLS & FOOTER
+   ========================================= */
+#musicToggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 500;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 19px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 20px rgba(181, 108, 110, 0.16);
+  transition: all 0.3s ease;
+}
+
+#musicToggle:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+#musicToggle.playing {
+  border-color: var(--accent);
+}
+
+#backTop {
+  display: none;
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 500;
+  background: var(--text-main);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 17px;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(84, 63, 62, 0.2);
+}
+
+#backTop:hover {
+  background: var(--accent);
+}
+
+footer {
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--bg-color);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 720px) {
+  .event-container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .event-card,
+  .event-wedding,
+  .event-reception {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media(max-width: 600px) {
+  html, body { width: 100%; overflow-x: hidden; }
+  section { padding: 32px 14px; }
+  .hero { padding: 24px 12px 22px; }
+  .hero-arch-frame {
+    width: 100%;
+    max-width: 520px;
+    padding: 34px 14px 26px;
+    border-radius: 150px 150px 14px 14px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 48px);
+    letter-spacing: 0;
+  }
+  .hero h1 span { padding: 0 5px; }
+  .eyebrow { letter-spacing: 2px; font-size: 10px; }
+  .ornament-divider { gap: 9px; }
+  .ornament-divider::before,
+  .ornament-divider::after { width: 38px; }
+  .welcome-note-section { padding: 20px 14px; }
+  .welcome-note-card { padding: 18px 16px; }
+  .parents-section { padding: 30px 14px; }
+  .parents-grid { gap: 14px; flex-direction: column; margin-top: 16px; }
+  .parent-block { width: min(100%, 320px); min-width: 0; }
+  .parents-center-crest { font-size: 30px; }
+  .countdown-grid { gap: 8px; }
+  .time-box { width: calc(25% - 7px); min-width: 62px; padding: 12px 0; }
+  .time-box strong { font-size: 23px; }
+  .time-box span { font-size: 9px; letter-spacing: 1px; }
+  .event-card { padding: 22px 16px; }
+  .event-wedding,
+  .event-reception { padding: 26px 16px; }
+  .event-wedding h3,
+  .event-reception h3 { font-size: 23px; }
+  .wedding-muhurtham-badge {
+    max-width: 100%;
+    padding: 7px 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .scratch-card-box { width: min(340px, 100%); }
+  .calendar-pill-btn { padding: 10px 16px; font-size: 10px; letter-spacing: 1px; }
+  .venue-section { padding: 32px 14px; }
+  .closing { padding: 36px 14px 30px; }
+  #musicToggle { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+  #backTop { right: 14px; bottom: 68px; width: 40px; height: 40px; }
+  .envelope-stage { width: min(440px, 94vw); }
+  .ivory-envelope { height: clamp(230px, 65vw, 285px); }
+  .inner-card { height: min(245px, 56vw); min-height: 190px; padding: 18px 12px; }
+  .inner-card .script-names { font-size: clamp(34px, 9vw, 46px); }
+  .wax-seal-btn { top: 50%; width: 84px; height: 84px; }
+  .envelope-top-flap { height: 59%; }
+  .envelope-tap-hint { font-size: 10px; letter-spacing: 2px; }
+}
+
+@media(max-width: 360px) {
+  .time-box { min-width: 56px; }
+  .hero-arch-frame { padding-left: 10px; padding-right: 10px; }
+  .event-card { padding-left: 12px; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { transition: none; }
+}
+
+/* Couple names: elegant display lettering with clearly formed capital letters */
+.inner-card .script-names,
+.hero-inner-content h1,
+.blessing-couple,
+footer h2,
+.footer-couple-name {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: none;
+}
+.inner-card .script-names {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(42px, 8vw, 54px);
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 1.08;
+}
+.hero-inner-content h1 {
+  font-size: clamp(38px, 7vw, 54px);
+  line-height: 1.12;
+}
+.blessing-couple {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+
+
+/* Family introductions and closing line */
+.couple-family-lines {
+  margin: 13px auto 16px;
+  max-width: 560px;
+  color: var(--text-main);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(12px, 2.5vw, 14px);
+  line-height: 1.65;
+}
+.couple-family-lines p { margin: 3px 0; }
+.couple-family-lines strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.closing-invitation-line {
+  margin: 0 0 12px;
+  color: var(--text-light);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 3.5vw, 22px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .35px;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+
+/* Closing section typography: distinct from the decorative script used above */
+.closing .closing-invitation-line {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: clamp(10px, 2.3vw, 13px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: clamp(2px, .45vw, 3.5px);
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: #8b7775;
+  margin: 0 auto 18px;
+  max-width: 95%;
+}
+.closing .closing-couple-name {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(42px, 8vw, 58px);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .3px;
+  line-height: 1.1;
+  color: var(--accent);
+  text-transform: none;
+}
+.closing .closing-couple-name .capital-a {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+
+.event-location,
+.reception-venue-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+.event-location a,
+.reception-venue-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 125, 65, .55);
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.event-location a:hover,
+.reception-venue-note a:hover {
+  text-decoration-color: currentColor;
+}
+
+
+.event-flip { perspective:1200px; min-width:0; }
+.event-flip-wide { grid-column:1/-1; }
+.event-flip-inner { display:grid; height:100%; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.22,1,.36,1); }
+.event-flip.is-flipped .event-flip-inner { transform:rotateY(180deg); }
+.event-flip .event-face { grid-area:1/1; min-height:300px; height:auto; backface-visibility:hidden; -webkit-backface-visibility:hidden; cursor:pointer; }
+.event-flip .event-face:hover { transform:none; }
+.event-flip .event-back, .event-flip .event-back:hover { transform:rotateY(180deg); }
+.event-rhyme { font-family: 'Poppins', Arial, sans-serif; font-style: normal; font-weight: 400; font-size: clamp(16px, 2.1vw, 18px); line-height: 1.8; letter-spacing: .1px; margin: 12px 0; color: #543f3e; overflow-wrap: break-word; }
+.event-haldi .event-rhyme { color: #72521e; }
+.event-mehendi .event-rhyme { color: #405c43; }
+.event-engagement .event-rhyme { color: #5c496e; }
+.event-wedding .event-rhyme { color: #824950; }
+.event-reception .event-rhyme { color: #695372; }
+.flip-trigger { border:1px solid currentColor; border-radius:999px; padding:8px 14px; background:rgba(255,255,255,.65); color:inherit; margin-top:14px; font-size:11px; }
+@media(prefers-reduced-motion:reduce){.event-flip-inner{transition:none;}}
+
+/* Open the flap first, then draw the paper fully out of the pocket. */
+#welcomeScreen.opening .ivory-envelope {
+  transform: translateY(min(120px, 18vh));
+  transition: transform 1.25s cubic-bezier(.22,1,.36,1) .25s;
+}
+#welcomeScreen.opening .inner-card {
+  z-index: 2;
+  transform: none;
+  animation: extractInvitation 1.45s cubic-bezier(.22,1,.36,1) .85s both;
+}
+@keyframes extractInvitation {
+  0% { transform: translateY(0); }
+  78% { transform: translateY(calc(-100% - 16px)); }
+  100% { transform: translateY(calc(-100% - 24px)); }
+}
+#welcomeScreen.opening .envelope-top-flap {
+  transition: transform .75s ease, z-index 0s linear .38s;
+}
+#welcomeScreen.opening .envelope-tap-hint { animation: none; opacity: 0; transition: opacity .3s; }
+@media (max-height: 520px) {
+  #welcomeScreen.opening .ivory-envelope { transform: translateY(55px) scale(.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #welcomeScreen.opening .inner-card { animation-duration: .01s; animation-delay: .01s; }
+  #welcomeScreen.opening .ivory-envelope, #welcomeScreen.opening .envelope-top-flap { transition-duration: .01s; transition-delay: 0s; }
+}
+
+
+/* Gold PA monogram from the supplied artwork */
+.wax-seal-btn { overflow:hidden; background:#650b0b; }
+.seal-monogram { display:block; width:100%; height:100%; object-fit:contain; object-position:50% 50%; border-radius:50%; }
+.wax-seal-btn::before { z-index:1; pointer-events:none; }
+.revealed-date-content { position:relative; z-index:1; }
+</style>
+</head>
+<body>
+<!-- Ambient Falling Rose Petals & Floating Gold Shimmer Dust -->
+<div aria-hidden="true" class="ambient-layer" id="ambientLayer"></div>
+<!-- Textured 3D Ivory Envelope Welcome Screen -->
+<div aria-label="Open wedding invitation envelope" id="welcomeScreen" role="button" tabindex="0">
+<!-- Lotus Crest Badge -->
+<div class="envelope-crest-badge">
+<svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 2C9.5 6 8 9.5 8 12.5C8 15 9.8 17 12 17C14.2 17 16 15 16 12.5C16 9.5 14.5 6 12 2ZM6.2 8.2C4.5 10.5 4 13.2 4.8 15.3C5.6 17.4 7.8 18.4 10 17.8C8.3 16.4 7.3 14.3 7.3 12C7.3 10.7 7 9.4 6.2 8.2ZM17.8 8.2C17 9.4 16.7 10.7 16.7 12C16.7 14.3 15.7 16.4 14 17.8C16.2 18.4 18.4 17.4 19.2 15.3C20 13.2 19.5 10.5 17.8 8.2Z"></path>
+</svg>
+<span>Cordially Inviting You</span>
+</div>
+<div class="envelope-stage">
+<div class="ivory-envelope">
+<!-- Inner Cream Card Sliding Out -->
+<div class="inner-card">
+<p class="eyebrow" style="font-size: 9px; letter-spacing: 3px;">Wedding Invitation</p>
+<div class="script-names">Preeti &amp; Aditya</div>
+<p class="card-sub">Save The Date · Hubli</p>
+</div>
+<!-- Envelope Side & Bottom Folds -->
+<div class="envelope-pocket"></div>
+<div class="envelope-bottom-fold"></div>
+<div class="envelope-gold-frame"></div>
+<!-- Botanical Corner Flourishes -->
+<svg aria-hidden="true" class="envelope-botanical-bl" fill="none" viewBox="0 0 80 80">
+<path d="M10 70 C18 45, 36 28, 66 18" stroke="#c69f59" stroke-linecap="round" stroke-width="1.2"></path>
+<circle cx="24" cy="48" fill="#e8a5a7" fill-opacity="0.45" r="6" stroke="#b56c6e" stroke-width="0.8"></circle>
+<circle cx="38" cy="34" fill="#f3d299" fill-opacity="0.55" r="4.5" stroke="#c69f59" stroke-width="0.8"></circle>
+<ellipse cx="18" cy="58" fill="#a8c69f" fill-opacity="0.5" rx="6" ry="3" transform="rotate(-35 18 58)"></ellipse>
+</svg>
+<svg aria-hidden="true" class="envelope-botanical-br" fill="none" viewBox="0 0 80 80">
+<path d="M10 70 C18 45, 36 28, 66 18" stroke="#c69f59" stroke-linecap="round" stroke-width="1.2"></path>
+<circle cx="24" cy="48" fill="#e8a5a7" fill-opacity="0.45" r="6" stroke="#b56c6e" stroke-width="0.8"></circle>
+<circle cx="38" cy="34" fill="#f3d299" fill-opacity="0.55" r="4.5" stroke="#c69f59" stroke-width="0.8"></circle>
+<ellipse cx="18" cy="58" fill="#a8c69f" fill-opacity="0.5" rx="6" ry="3" transform="rotate(-35 18 58)"></ellipse>
+</svg>
+<!-- Top 3D Triangular Flap -->
+<div class="envelope-top-flap"></div>
+<!-- Crimson P&A Wax Seal -->
+<div aria-label="P&amp;A monogram wax seal" class="wax-seal-btn">
+<img alt="PA" class="seal-monogram" src="data:image/png;base64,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"/>
+</div>
+</div>
+</div>
+<p class="envelope-tap-hint">Tap the Wax Seal to Open</p>
+</div>
+<!-- Background Audio -->
+<audio id="weddingMusic" loop="" playsinline="" preload="auto" webkit-playsinline="">
+<source src="song.mp3" type="audio/mpeg"/>
+</audio>
+<button aria-label="Play music" aria-pressed="false" class="paused" id="musicToggle">♫</button>
+<!-- Main Invitation -->
+<main id="invitation">
+<!-- Hero Section inside Rajasthani Jharokha Arch -->
+<section class="hero fade-in">
+<div class="hero-arch-frame">
+<!-- Subtle couple initials watermark -->
+<div aria-hidden="true" class="mandala-watermark" style="width:90%;height:auto;opacity:.085;text-align:center;white-space:nowrap;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(105px,32vw,240px);font-weight:600;line-height:1;color:#b56c6e;">P<span style="font-family:'Great Vibes',cursive;font-size:.65em;color:#c69f59;">&amp;</span>A</div>
+<!-- Botanical Corner Garlands -->
+<svg aria-hidden="true" class="hero-garland-tl" fill="none" viewBox="0 0 100 100">
+<path d="M12 88 C20 52, 46 28, 86 14" stroke="#c69f59" stroke-linecap="round" stroke-width="1.3"></path>
+<circle cx="30" cy="60" fill="#e8a5a7" fill-opacity="0.45" r="8" stroke="#b56c6e" stroke-width="0.9"></circle>
+<circle cx="52" cy="40" fill="#f3d299" fill-opacity="0.55" r="6" stroke="#c69f59" stroke-width="0.9"></circle>
+<ellipse cx="22" cy="72" fill="#a8c69f" fill-opacity="0.5" rx="7" ry="3.5" transform="rotate(-40 22 72)"></ellipse>
+<ellipse cx="42" cy="48" fill="#a8c69f" fill-opacity="0.5" rx="7" ry="3.5" transform="rotate(-40 42 48)"></ellipse>
+</svg>
+<svg aria-hidden="true" class="hero-garland-br" fill="none" viewBox="0 0 100 100">
+<path d="M12 88 C20 52, 46 28, 86 14" stroke="#c69f59" stroke-linecap="round" stroke-width="1.3"></path>
+<circle cx="30" cy="60" fill="#e8a5a7" fill-opacity="0.45" r="8" stroke="#b56c6e" stroke-width="0.9"></circle>
+<circle cx="52" cy="40" fill="#f3d299" fill-opacity="0.55" r="6" stroke="#c69f59" stroke-width="0.9"></circle>
+<ellipse cx="22" cy="72" fill="#a8c69f" fill-opacity="0.5" rx="7" ry="3.5" transform="rotate(-40 22 72)"></ellipse>
+<ellipse cx="42" cy="48" fill="#a8c69f" fill-opacity="0.5" rx="7" ry="3.5" transform="rotate(-40 42 48)"></ellipse>
+</svg>
+<div class="hero-inner-content">
+<p class="eyebrow">The Wedding Celebration Of</p>
+<h1>Preeti <span>&amp;</span> Aditya</h1>
+<div class="ornament-divider"><span>❖</span></div>
+<!-- Interactive Scratch-Off Date Reveal -->
+<div class="scratch-wrapper">
+<div class="scratch-card-box" id="scratchBox">
+<div class="revealed-date-content">
+<div class="date-main">04 . 01 . 2027</div>
+<div class="muhurtham-sub">Muhurtham · 11:38 AM</div>
+</div>
+<canvas aria-label="Wedding date reveal" id="scratchCanvas"></canvas>
+</div>
+<div class="scratch-controls">
+<button class="tap-reveal-link" id="tapRevealBtn" type="button">Tap to reveal date</button>
+<a class="calendar-pill-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Preeti+%26+Aditya+Wedding+Ceremony&amp;dates=20270104T060800Z/20270104T093000Z&amp;details=Join+us+to+celebrate+the+wedding+of+Preeti+%26+Aditya+at+Vidyadhiraj+Bhavan%2C+Hubli.&amp;location=Vidyadhiraj+Bhavan%2C+Navanagar%2C+Hubli" id="saveCalendarBtn" rel="noopener" target="_blank">
+<span>✦</span> Save To Google Calendar
+            </a>
+</div>
+</div>
+<p class="eyebrow" style="margin-top: 12px;">Vidyadhiraj Bhavan, Hubli</p>
+</div>
+</div>
+</section>
+<!-- Couple's Warm Welcome Note -->
+<div class="welcome-note-section fade-in">
+<div class="welcome-note-card">
+<p>
+        “Together with our beloved families, we warmly invite you to share in the laughter, sacred rituals, and joyful celebrations as we step into our forever.”
+      </p>
+</div>
+</div>
+<!-- Parents & Blessings: rolled parchment, opens only when tapped -->
+<div class="parents-section fade-in">
+<section style="padding: 0;">
+<div class="blessing-scroll-wrap">
+<button aria-controls="blessingScrollContent" aria-expanded="false" class="blessing-scroll-toggle" id="blessingScrollToggle" type="button">
+<span aria-hidden="true" class="scroll-roller">
+<span class="scroll-roller-label">With Love &amp; Blessings</span>
+<span class="scroll-tap-hint">Tap to unroll <span aria-hidden="true">✧</span></span>
+</span>
+</button>
+<div aria-hidden="true" class="blessing-scroll-content" id="blessingScrollContent">
+<div class="blessing-scroll-paper">
+<p class="eyebrow">BLESSINGS FROM</p>
+<div class="blessing-family serif"><span>Mrs. Pavitra Pai</span><span>Mr. Prasad Pai</span></div>
+<div class="scroll-diamond">◆</div>
+<p class="eyebrow">BLESSINGS FROM</p>
+<div class="blessing-family serif"><span>Mrs. Apoorva Bhende</span><span>Mr. Umesh Bhende</span></div>
+<div class="scroll-diamond">◆</div>
+<p class="eyebrow">WITH LOVE</p>
+<p class="blessing-couple serif">Preeti &amp; Aditya</p>
+</div>
+<span aria-hidden="true" class="scroll-roller scroll-roller-bottom"></span>
+</div>
+</div>
+</section>
+</div>
+<!-- Countdown Section -->
+<section class="countdown fade-in">
+<h2 class="section-title">The Countdown</h2>
+<p class="eyebrow">Awaiting Our Forever</p>
+<div class="ornament-divider"><span>❖</span></div>
+<div class="countdown-grid">
+<div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="time-box"><strong id="hours">00</strong><span>HRS</span></div>
+<div class="time-box"><strong id="minutes">00</strong><span>MIN</span></div>
+<div class="time-box"><strong id="seconds">00</strong><span>SEC</span></div>
+</div>
+</section>
+<!-- Itinerary Section: 3 Equal Pre-Wedding Cards + 1 Grand Full-Width Wedding Card -->
+<section class="events fade-in">
+<h2 class="section-title">The Itinerary</h2>
+<p class="eyebrow">Two Moments · One Story</p>
+<div class="ornament-divider"><span>❖</span></div>
+<div class="event-container">
+
+
+<div class="event-flip"><div class="event-flip-inner"><div class="event-card event-engagement event-face event-front"><span class="event-icon">💍</span>
+<h3 class="serif">Engagement</h3><p class="event-rhyme">Aao 3rd Jan ki raat,<br/>Preeti aur Aditya ke saath,<br/>Suron ki mehfil, thumkon ki barsaat,<br/>Aap bhi zaroor aana,<br/>Kyunki hone wali hai jashn ki raat!</p><button aria-expanded="false" class="flip-trigger" type="button">↻ Tap to reveal date &amp; venue</button></div><div aria-hidden="true" class="event-card event-engagement event-face event-back" inert="">
+<span class="event-icon">💍</span>
+<h3 class="serif">Engagement</h3>
+<p class="eyebrow">3 January 2027</p>
+<p class="time">7:00 PM</p>
+<p class="event-desc">An evening of exchanging rings, music, dance, and unforgettable memories at Vidyadhiraj Bhavan.</p>
+<p class="event-location">Venue: <a href="https://share.google/EE9eiqUctpZJmEZTy" rel="noopener noreferrer" target="_blank">Vidhyadhiraj Bhavan, Navanagar, Hubli ↗</a></p>
+<button class="flip-trigger" type="button">↻ Flip back</button></div></div></div>
+<!-- Grand Full-Width Wedding Card -->
+<div class="event-flip event-flip-wide"><div class="event-flip-inner"><div class="event-card event-wedding event-face event-front"><span class="event-icon">♡</span>
+<h3 class="serif">The Wedding Ceremony</h3><p class="event-rhyme">Aaiye 4 January ki subah,<br/>Baniye Preeti aur Aditya ki khushiyon ka hissa,<br/>Dijiye dono ko dher saara aashirvaad,<br/>Dekhiye GSB ki parampara aur reeti-rivaaz,<br/>Aapke aane se banega yeh din aur bhi khaas! ❤️</p><button aria-expanded="false" class="flip-trigger" type="button">↻ Tap to reveal date &amp; venue</button></div><div aria-hidden="true" class="event-card event-wedding event-face event-back" inert="">
+<svg aria-hidden="true" class="wedding-corner-flourish tl" fill="none" viewBox="0 0 80 80">
+<path d="M10 70 C16 44, 34 26, 68 16" stroke="#c69f59" stroke-linecap="round" stroke-width="1.2"></path>
+<circle cx="26" cy="46" fill="#e8a5a7" fill-opacity="0.4" r="7" stroke="#b56c6e" stroke-width="0.8"></circle>
+<circle cx="42" cy="30" fill="#f3d299" fill-opacity="0.5" r="5" stroke="#c69f59" stroke-width="0.8"></circle>
+</svg>
+<svg aria-hidden="true" class="wedding-corner-flourish br" fill="none" viewBox="0 0 80 80">
+<path d="M10 70 C16 44, 34 26, 68 16" stroke="#c69f59" stroke-linecap="round" stroke-width="1.2"></path>
+<circle cx="26" cy="46" fill="#e8a5a7" fill-opacity="0.4" r="7" stroke="#b56c6e" stroke-width="0.8"></circle>
+<circle cx="42" cy="30" fill="#f3d299" fill-opacity="0.5" r="5" stroke="#c69f59" stroke-width="0.8"></circle>
+</svg>
+<span class="event-icon">♡</span>
+<h3 class="serif">The Wedding Ceremony</h3>
+<p class="eyebrow" style="color: var(--text-main); font-weight: 500;">Monday · 4 January 2027</p>
+<div class="wedding-muhurtham-badge">
+<span>✦</span> Muhurtham · 11:38 AM <span>✦</span>
+</div>
+<p class="event-desc">Two souls, sacred vows, and a lifetime together amidst the blessings of family and loved ones at Vidyadhiraj Bhavan.</p>
+<p class="event-location">Venue: <a href="https://share.google/EE9eiqUctpZJmEZTy" rel="noopener noreferrer" target="_blank">Vidhyadhiraj Bhavan, Navanagar, Hubli ↗</a></p><button class="flip-trigger" type="button">↻ Flip back</button></div></div></div>
+<!-- Reception Card -->
+
+</div>
+</section>
+<!-- Venue Section -->
+<section class="venue-section fade-in">
+<h2 class="section-title">The Venue</h2>
+<div class="ornament-divider"><span>❖</span></div>
+<h3 class="serif" style="font-size: 26px; color: var(--accent); margin: 8px 0;"><a href="https://share.google/EE9eiqUctpZJmEZTy" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:4px;" target="_blank">Vidhyadhiraj Bhavan</a></h3>
+<p style="color: var(--text-light); font-size: 13px;">
+      Navanagar, Hubli<br/>
+      Behind Volkswagen Showroom
+    </p>
+<a class="map-link" href="https://share.google/EE9eiqUctpZJmEZTy" rel="noopener" target="_blank">
+      View Directions
+    </a>
+</section>
+<!-- Closing Section -->
+<section class="closing fade-in" style="max-width: 100%;">
+<p class="closing-invitation-line">We look forward to celebrating with you</p>
+<h2 class="closing-couple-name">Preeti &amp; <span class="capital-a">A</span>ditya</h2>
+</section>
+<footer>
+    Made with love · Preeti &amp; Aditya · 2027
+  </footer>
+</main>
+<button aria-label="Back to top" id="backTop">↑</button>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const welcomeScreen = document.getElementById("welcomeScreen");
+  const invitation = document.getElementById("invitation");
+  const music = document.getElementById("weddingMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  const ambientLayer = document.getElementById("ambientLayer");
+
+  let isOpened = false;
+  let autoScrollStopped = false;
+  let autoScrollTimer = null;
+
+  /* -----------------------------------------
+     1. AMBIENT ROSE PETALS & GOLD SHIMMER DUST
+     ----------------------------------------- */
+  function spawnAmbientElements(petalCount, dustCount) {
+    if (!ambientLayer) return;
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.top = "-20px";
+      const size = (Math.random() * 10 + 9) + "px";
+      petal.style.width = size;
+      petal.style.height = size;
+      petal.style.animationDuration = (Math.random() * 6 + 6) + "s";
+      petal.style.animationDelay = (Math.random() * 4) + "s";
+      ambientLayer.appendChild(petal);
+    }
+
+    for (let i = 0; i < dustCount; i++) {
+      const dust = document.createElement("div");
+      dust.className = "gold-dust";
+      dust.style.left = Math.random() * 100 + "vw";
+      dust.style.top = Math.random() * 100 + "vh";
+      const size = (Math.random() * 5 + 3) + "px";
+      dust.style.width = size;
+      dust.style.height = size;
+      dust.style.animationDuration = (Math.random() * 3 + 2.5) + "s";
+      dust.style.animationDelay = (Math.random() * 2) + "s";
+      ambientLayer.appendChild(dust);
+    }
+  }
+  spawnAmbientElements(14, 18);
+
+  /* -----------------------------------------
+     2. SCROLL REVEAL OBSERVER
+     ----------------------------------------- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+
+  /* -----------------------------------------
+     3. INTERACTIVE SCRATCH CARD INITIALIZATION
+     ----------------------------------------- */
+  const scratchBox = document.getElementById("scratchBox");
+  const scratchCanvas = document.getElementById("scratchCanvas");
+  const tapRevealBtn = document.getElementById("tapRevealBtn");
+  const saveCalendarBtn = document.getElementById("saveCalendarBtn");
+
+  let isScratchRevealed = false;
+  let isDrawing = false;
+  let lastPoint = null;
+  let strokeCounter = 0;
+
+  function initScratchCanvas() {
+    if (!scratchCanvas || !scratchBox || isScratchRevealed) return;
+    const rect = scratchBox.getBoundingClientRect();
+    const width = Math.max(Math.round(rect.width), 280);
+    const height = Math.max(Math.round(rect.height), 82);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scratchCanvas.width = width * dpr;
+    scratchCanvas.height = height * dpr;
+
+    const ctx = scratchCanvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+
+    // Rose-gold & champagne metallic foil gradient
+    const grad = ctx.createLinearGradient(0, 0, width, height);
+    grad.addColorStop(0, "#e6c3b8");
+    grad.addColorStop(0.28, "#f7e3d4");
+    grad.addColorStop(0.55, "#d8a89e");
+    grad.addColorStop(0.82, "#f3dac8");
+    grad.addColorStop(1, "#cfa096");
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle metallic shimmer speckles
+    for (let i = 0; i < 160; i++) {
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.28)" : "rgba(181,108,110,0.14)";
+      ctx.fillRect(Math.random() * width, Math.random() * height, 1.5, 1.5);
+    }
+
+    // Inner dashed foil border
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 3]);
+    ctx.strokeRect(5, 5, width - 10, height - 10);
+    ctx.setLineDash([]);
+
+    // Foil prompt text
+    ctx.fillStyle = "#543f3e";
+    ctx.font = "500 11px 'Poppins', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✦  SCRATCH TO REVEAL DATE  ✦", width / 2, height / 2);
+  }
+
+  function completeScratchReveal() {
+    if (isScratchRevealed) return;
+    isScratchRevealed = true;
+    if (scratchCanvas) scratchCanvas.classList.add("cleared");
+    if (tapRevealBtn) tapRevealBtn.style.display = "none";
+    if (saveCalendarBtn) saveCalendarBtn.classList.add("visible");
+    spawnAmbientElements(10, 10);
+  }
+
+  function checkScratchProgress() {
+    if (!scratchCanvas || isScratchRevealed) return;
+    try {
+      const ctx = scratchCanvas.getContext("2d");
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      if (w === 0 || h === 0) return;
+
+      const imageData = ctx.getImageData(0, 0, w, h).data;
+      let transparentPixels = 0;
+      const step = 16; // Sample every 4th pixel for fast mobile performance
+      let totalSampled = 0;
+
+      for (let i = 3; i < imageData.length; i += step) {
+        totalSampled++;
+        if (imageData[i] < 128) transparentPixels++;
+      }
+
+      if (totalSampled > 0 && transparentPixels / totalSampled > 0.38) {
+        completeScratchReveal();
+      }
+    } catch (e) {
+      // Fallback safely ignored
+    }
+  }
+
+  function getCanvasCoords(clientX, clientY) {
+    const rect = scratchCanvas.getBoundingClientRect();
+    return {
+      x: clientX - rect.left,
+      y: clientY - rect.top
+    };
+  }
+
+  function scratchAt(x, y) {
+    if (!scratchCanvas || isScratchRevealed) return;
+    const ctx = scratchCanvas.getContext("2d");
+    if (!ctx) return;
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 26;
+
+    ctx.beginPath();
+    if (lastPoint) {
+      ctx.moveTo(lastPoint.x, lastPoint.y);
+      ctx.lineTo(x, y);
+    } else {
+      ctx.arc(x, y, 13, 0, Math.PI * 2);
+    }
+    ctx.stroke();
+    lastPoint = { x, y };
+
+    strokeCounter++;
+    if (strokeCounter % 6 === 0) {
+      checkScratchProgress();
+    }
+  }
+
+  if (scratchCanvas) {
+    // Mouse Events
+    scratchCanvas.addEventListener("mousedown", function (e) {
+      isDrawing = true;
+      lastPoint = null;
+      const pos = getCanvasCoords(e.clientX, e.clientY);
+      scratchAt(pos.x, pos.y);
+    });
+
+    window.addEventListener("mousemove", function (e) {
+      if (!isDrawing) return;
+      const pos = getCanvasCoords(e.clientX, e.clientY);
+      scratchAt(pos.x, pos.y);
+    });
+
+    window.addEventListener("mouseup", function () {
+      if (isDrawing) {
+        isDrawing = false;
+        lastPoint = null;
+        checkScratchProgress();
+      }
+    });
+
+    // Touch Events
+    scratchCanvas.addEventListener("touchstart", function (e) {
+      e.preventDefault();
+      isDrawing = true;
+      lastPoint = null;
+      if (e.touches.length > 0) {
+        const pos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
+        scratchAt(pos.x, pos.y);
+      }
+    }, { passive: false });
+
+    scratchCanvas.addEventListener("touchmove", function (e) {
+      e.preventDefault();
+      if (!isDrawing || e.touches.length === 0) return;
+      const pos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
+      scratchAt(pos.x, pos.y);
+    }, { passive: false });
+
+    scratchCanvas.addEventListener("touchend", function () {
+      isDrawing = false;
+      lastPoint = null;
+      checkScratchProgress();
+    });
+  }
+
+  // The date stays covered until a guest scratches it or taps the reveal link.
+  if (tapRevealBtn) {
+    tapRevealBtn.addEventListener("click", completeScratchReveal);
+  }
+
+  window.addEventListener("resize", function () {
+    if (!isScratchRevealed && invitation.classList.contains("visible")) {
+      initScratchCanvas();
+    }
+  });
+
+  /* -----------------------------------------
+     4. AUDIO & GENTLE AUTO-SCROLL CONTROLS
+     ----------------------------------------- */
+  function updateMusicButton() {
+    if (!music || !musicToggle) return;
+    if (music.paused) {
+      musicToggle.textContent = "♫";
+      musicToggle.setAttribute("aria-label", "Play wedding music");
+      musicToggle.classList.remove("playing");
+      musicToggle.classList.add("paused");
+      musicToggle.setAttribute("aria-pressed", "false");
+    } else {
+      musicToggle.innerHTML = "<span style='font-size:13px;'>||</span>";
+      musicToggle.classList.remove("paused");
+      musicToggle.classList.add("playing");
+      musicToggle.setAttribute("aria-label", "Pause wedding music");
+      musicToggle.setAttribute("aria-pressed", "true");
+    }
+  }
+
+  async function playMusic() {
+    if (!music) return;
+    try {
+      await music.play();
+      musicToggle?.setAttribute("title", "Pause wedding music");
+      updateMusicButton();
+    } catch (error) {
+      updateMusicButton();
+      if (musicToggle) {
+        musicToggle.title = "Tap to play music (open in Safari if unavailable)";
+        musicToggle.setAttribute("aria-label", "Tap to play wedding music");
+      }
+      console.warn("Wedding audio playback unavailable:", error);
+    }
+  }
+
+  function startGentleAutoScroll() {
+    if (autoScrollStopped) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY < maxScroll && !autoScrollStopped) {
+      window.scrollBy({ top: 1, behavior: "auto" });
+      autoScrollTimer = setTimeout(startGentleAutoScroll, 28);
+    }
+  }
+
+  function stopAutoScroll() {
+    autoScrollStopped = true;
+    if (autoScrollTimer) clearTimeout(autoScrollTimer);
+  }
+
+  window.addEventListener("wheel", stopAutoScroll, { passive: true });
+  window.addEventListener("touchstart", stopAutoScroll, { passive: true });
+  window.addEventListener("mousedown", stopAutoScroll, { passive: true });
+  window.addEventListener("keydown", stopAutoScroll, { passive: true });
+
+  /* -----------------------------------------
+     5. ENVELOPE 3D OPENING SEQUENCE
+     ----------------------------------------- */
+  function handleOpenEnvelope() {
+    if (isOpened) return;
+    isOpened = true;
+
+    playMusic();
+    updateCountdown();
+
+    if (welcomeScreen) {
+      welcomeScreen.classList.add("opening");
+    }
+
+    // Reveal main invitation & initialize scratch canvas cleanly
+    setTimeout(function () {
+      if (invitation) invitation.classList.add("visible");
+      if (welcomeScreen) welcomeScreen.classList.add("closed");
+      document.body.classList.add("unlocked");
+      document.body.style.overflow = "auto";
+      if (musicToggle) musicToggle.style.display = "flex";
+
+      // Initialize scratch card once container is visible with real dimensions
+      initScratchCanvas();
+      requestAnimationFrame(initScratchCanvas);
+
+      setTimeout(startGentleAutoScroll, 1800);
+    }, 2900);
+
+    setTimeout(function () {
+      if (welcomeScreen) welcomeScreen.style.display = "none";
+    }, 4000);
+  }
+
+  if (welcomeScreen) {
+    welcomeScreen.addEventListener("click", handleOpenEnvelope);
+    welcomeScreen.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleOpenEnvelope();
+      }
+    });
+  }
+
+  if (musicToggle && music) {
+    musicToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (music.paused) playMusic();
+      else {
+        music.pause();
+        updateMusicButton();
+      }
+    });
+    music.addEventListener("play", updateMusicButton);
+    music.addEventListener("pause", updateMusicButton);
+    music.addEventListener("ended", updateMusicButton);
+  }
+
+  updateMusicButton();
+
+  /* -----------------------------------------
+     6. LIVE COUNTDOWN & BACK TO TOP
+     ----------------------------------------- */
+  function updateCountdown() {
+    const weddingDate = new Date("2027-01-04T11:38:00+05:30").getTime();
+    const now = Date.now();
+    const difference = weddingDate - now;
+
+    const elements = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    if (!elements.days) return;
+
+    if (difference <= 0) {
+      Object.values(elements).forEach((el) => (el.textContent = "00"));
+      return;
+    }
+
+    elements.days.textContent = Math.floor(difference / (1000 * 60 * 60 * 24));
+    elements.hours.textContent = String(Math.floor((difference / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    elements.minutes.textContent = String(Math.floor((difference / (1000 * 60)) % 60)).padStart(2, "0");
+    elements.seconds.textContent = String(Math.floor((difference / 1000) % 60)).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  const backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", function () {
+    if (backTop) {
+      backTop.style.display = window.scrollY > 400 ? "block" : "none";
+    }
+  });
+
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      stopAutoScroll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+});
+
+  // The blessing parchment stays rolled until a guest taps it.
+  const blessingToggle = document.getElementById("blessingScrollToggle");
+  const blessingContent = document.getElementById("blessingScrollContent");
+  const blessingWrap = document.querySelector(".blessing-scroll-wrap");
+  if (blessingToggle && blessingContent && blessingWrap) {
+    blessingToggle.addEventListener("click", () => {
+      const open = blessingToggle.getAttribute("aria-expanded") !== "true";
+      blessingToggle.setAttribute("aria-expanded", String(open));
+      blessingContent.setAttribute("aria-hidden", String(!open));
+      blessingContent.classList.toggle("is-open", open);
+      blessingWrap.classList.toggle("is-open", open);
+      const hint = blessingToggle.querySelector(".scroll-tap-hint");
+      if (hint) hint.innerHTML = open
+        ? 'Tap to roll up <span aria-hidden="true">✧</span>'
+        : 'Tap to unroll <span aria-hidden="true">✧</span>';
+    });
+  }
+
+
+</script>
+<script>
+document.querySelectorAll('.event-flip').forEach(card=>{
+ const front=card.querySelector('.event-front'), back=card.querySelector('.event-back');
+ card.addEventListener('click',e=>{
+  if(e.target.closest('a,button:not(.flip-trigger)')) return;
+  const flipped=card.classList.toggle('is-flipped');
+  front.inert=flipped; back.inert=!flipped;
+  front.setAttribute('aria-hidden',String(flipped)); back.setAttribute('aria-hidden',String(!flipped));
+  front.querySelector('button').setAttribute('aria-expanded',String(flipped));
+  if(e.target.closest('.flip-trigger')) (flipped?back:front).querySelector('.flip-trigger').focus({preventScroll:true});
+ });
+});
+</script>
+</body>
+</html>
